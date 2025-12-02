@@ -1,8 +1,8 @@
 # Sistema Embebido localizador GPS 
 
 ## Integrantes 
-- 
--
+- Juan Andres Villanueva
+- Jesùs Miguel Ocampo
 - Edgar Alfonso Navarro Perez
 ## Resumen 
 
