@@ -17,32 +17,14 @@ El objetivo principal es establecer un enlace funcional entre el collar prototip
 
 Este trabajo documenta el proceso de diseño, interconexión, comunicación y pruebas realizadas, proporcionando una base técnica para futuros desarrollos más robustos o adaptaciones orientadas a entornos reales.
 
-
-
-
-
 ## Contenido del Wiki
 
-- [Descripción del problema](./Descripcion-del-problema)
+- [Descripción del problema](./Descripción-del-problema)
 - [Arquitectura del sistema](./Arquitectura-del-sistema)
 - [Hardware utilizado](./Hardware-utilizado)
 - [Construcción de la imagen Linux para SG2002](./Construccion-ISO-Linux)
 - [Protocolos de comunicación](./Protocolos-de-comunicacion)
 - [Interconexión y pruebas](./Interconexion-y-pruebas)
-- [Resultados y análisis](./Resultados-y-analisis)
+- [Resultados y análisis](./Resultados-y-análisis)
 - [Conclusiones](./Conclusiones)
 
-## Descripción del problema
-
-## Introducción
-
-## Propuesta de solución
-### Descripción
-#### Procesador-SG2002
-#### Modulo-LORA RA01
-#### Modulo-NEO6M 
-### Construcción e Instalación  de imagen ISO Linux
-### Protocolos de comunicación
-### Interconexión de modulos con procesador SG2002
-### Resultados y Analisis
-### Conclusiones
