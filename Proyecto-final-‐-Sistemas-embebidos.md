@@ -7,7 +7,7 @@
 ## Resumen 
 Este proyecto presenta el desarrollo de un prototipo para el monitoreo de animales bovinos utilizando un sistema embebido basado en el procesador SG2002. El objetivo es establecer una comunicación entre un módulo GPS y una estación base, empleando tecnología LoRa como enlace de largo alcance.
 El prototipo busca demostrar la viabilidad de un sistema de seguimiento básico que permita determinar si un animal se encuentra dentro o fuera de un rango establecido (Por ejemplo 100 metros), abordando problemáticas comunes en zonas rurales de difícil como pérdida, robo y dificultad de supervisión del ganado.
-# Introducción
+## Introducción
 
 En las zonas rurales del sur del Cesar, el monitoreo del ganado bovino representa un desafío constante para los pequeños productores. La pérdida, el robo o la simple dispersión de los animales genera afectaciones económicas considerables, especialmente para campesinos que dependen directamente de la actividad ganadera. La falta de herramientas tecnológicas accesibles acentúa esta problemática y limita la capacidad de respuesta ante situaciones donde la ubicación del animal es crítica.
 
