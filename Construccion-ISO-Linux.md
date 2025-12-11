@@ -32,7 +32,6 @@ sudo apt-get install -y \
     cpio \
     file
 ```
-# Radio Baliza con procesador SG2002
 
 ## ¿Como se desarrolló?
 
