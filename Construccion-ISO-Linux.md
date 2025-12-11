@@ -124,7 +124,7 @@ make defconfig cv1812cp_milkv_duo256m_sd
 ```
 build/boards/cv181x/cv1812cp_milkv_duo256m_sd/cv1812cp_milkv_duo256m_sd_defconfig
 ```
-Verificarás en la salida que se cargaron variables como:
+Se verifica en la salida que se cargaron variables como:
 - PROJECT, CHIP_ARCH, SDK VERSION, CROSS_COMPILE_PREFIX,
 - rutas de kernel y U-Boot, archivo de particiones, etc.
 
