@@ -38,12 +38,12 @@ sudo apt-get install -y \
 ```
 # Crear directorio de trabajo para el proyecto
 mkdir -p ~/embedded-projects/milkv-duo
-cd ~/embedded-projects/milkv-duo
+cd ~/milkv-duo/duo-buildroot-sdk
 ```
 2. Clonación del Repositorio Principal
 
 ```
-# Clonar el repositorio oficial de licheeervnano
+# Clonar el repositorio oficial
 git clone https://github.com/milkv-duo/duo-buildroot-sdk.git
 cd duo-buildroot-sdk
 ```
