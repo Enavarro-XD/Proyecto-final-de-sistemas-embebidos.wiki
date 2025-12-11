@@ -20,6 +20,22 @@ Se implementó un sistema de comunicación punto a punto inalámbrica utilizando
 - **GPS:** Módulo u-blox NEO-6M
 
 - **Función:** Adquisición de coordenadas GPS y transmisión al nodo base
+# Conexión física de pines
+
+<html><head></head><body>
+
+Pin LoRa | Señal | Pin Milk-V Duo 256M | Conexión / Nota (Columna parcial en la imagen)
+-- | -- | -- | --
+VCC | 3,3 V | 3V3_OUT | Alimentación SX1278/RA-02
+GND | GND | GND | Referencia común
+SCK | Reloj SPI | SPI0_SCK | Bus SPI
+MOSI | Datos M$\rightarrow$E | SPI0_MOSI | Milk-V $\rightarrow$ LoRa
+MISO | Datos E$\rightarrow$M | SPI0_MISO | LoRa $\rightarrow$ Milk-V
+NSS/CS | Chip Select | SPI0_CS0 | Asociado a /dev/spidev0.0
+RST | Reset | 3,3 V (fijo) | Reset hardware siempre activado
+DIO0 | IRQ/RxDone (opt) | GPIO libre (opcional) | Reservado para futura implementación
+
+</body></html>
 
 # Configuración del Subsistema SPI en SG2002
 En esta etapa inicial, se estableció comunicación serial con la placa SG2002 (LicheeRV Nano) mediante terminal. Se utilizó un adaptador USB-serial configurado a 115200 baudios. El sistema operativo embebido Linux solicitó credenciales, ingresando como usuario root para obtener privilegios administrativos necesarios para la configuración del hardware.
