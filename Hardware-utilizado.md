@@ -24,7 +24,7 @@ Temperatura de operación | −40 °C a +85 °C
 
 <html>
 <body>
-<!--StartFragment--><h2 data-pm-slice="1 3 []"><span>Módulos LoRa R2 (TX y RX)</span></h2><blockquote><p><span>Nota: Las especificaciones corresponden a módulos LoRa de arquitectura estándar basados en tecnología Semtech, útiles como referencia.</span></p></blockquote><h3><span>Características generales</span></h3>
+<!--StartFragment--><h2 data-pm-slice="1 3 []"><span>Módulos LoRa R2 (433 MHz)</span></h2><blockquote><p><span>Nota: Las especificaciones corresponden a módulos LoRa de arquitectura estándar basados en tecnología Semtech, útiles como referencia.</span></p></blockquote><h3><span>Características generales</span></h3>
 
 Parámetro | Características
 -- | --
