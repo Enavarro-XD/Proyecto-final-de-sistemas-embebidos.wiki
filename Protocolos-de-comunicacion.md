@@ -111,6 +111,15 @@ El ejecutable compilado (spi o spt) se transfirió desde el sistema de desarroll
 
 <img width="900" height="842" alt="SPI 4" src="https://github.com/user-attachments/assets/04c30a00-ebce-411a-8f78-4b213e1d9331" />
 
+# Deshabilitación del subsistema wifi
+## Problema identificado 
+El SoC SG2002 comparte recursos hardware entre múltiples periféricos. En este caso, los pines SPI2 estaban siendo utilizados por el subsistema WiFi, creando un conflicto de recursos. Para solucionarlo se implementó el comando:
+
+```
+# Comando ejecutado para liberar los recursos SPI:
+/etc/init.d/S30wifi stop
+```
+
 # Pruebas y Validación
 ##  Ejecución del Programa de Prueba
 
