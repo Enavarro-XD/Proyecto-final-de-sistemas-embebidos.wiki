@@ -116,6 +116,21 @@ Buildroot permite optimizar la imagen final para reducir tamaño y mejorar efici
 
 ## Resultado del Paso 2
 
+Cargar la configuración defconfig del proyecto Milkv Duo 256M
+```
+cd ~/duo-buildroot-sdk
+```
+Ejecuta el defconfig correspondiente al modelo
+```
+make defconfig cv1812cp_milkv_duo256m_sd
+```
+```
+build/boards/cv181x/cv1812cp_milkv_duo256m_sd/cv1812cp_milkv_duo256m_sd_defconfig
+```
+Verificarás en la salida que se cargaron variables como:
+- PROJECT, CHIP_ARCH, SDK VERSION, CROSS_COMPILE_PREFIX,
+- rutas de kernel y U-Boot, archivo de particiones, etc.
+
 El proceso concluye con la generación de una imagen Linux personalizada compuesta por:
 
 - Kernel (uImage)
@@ -182,11 +197,68 @@ output/images/
 
 y quedan listas para el siguiente paso: empaquetado y flasheo de la tarjeta SD.
 
-<img width="600" height="861" alt="Paso 3" src="https://github.com/user-attachments/assets/a4d76365-7ff5-4d75-938b-99f21568d02d" />
+<img width="800" height="861" alt="Paso 3" src="https://github.com/user-attachments/assets/a4d76365-7ff5-4d75-938b-99f21568d02d" />
 
+# **Paso 4: Configuración del entorno persistente de U-Boot (Environment Storage)**
+
+En esta etapa se definió dónde y cómo se almacenarán de forma persistente las variables de entorno de U-Boot. Estas variables controlan la secuencia de arranque, los comandos automáticos, la ubicación del kernel, las rutas del rootfs, los argumentos del sistema y cualquier modificación dinámica que se cargue durante el boot. Configurar correctamente este entorno es esencial para garantizar que los cambios sobrevivan entre reinicios y se mantenga un flujo de arranque coherente.
+## Selección del backend de almacenamiento del environment
+```
+Environment  ---> 
+
+```
+se establecieron las siguientes opciones, visibles en la referencia proporcionada:
+
+- El entorno sí se almacena (no se seleccionó “Environment is not stored”).
+- No se usa EEPROM, EXT2, EXT4 ni NAND como destino.
+- Environment in an MMC device: habilitado ([*])
+- Environment in SPI Flash: deshabilitado.
+
+Con esto, U-Boot guarda sus variables en la tarjeta SD (MMC), lo cual es ideal en sistemas donde la SD es el medio principal para desarrollo, pruebas y actualizaciones.
+## Soporte para entorno redundante
+Se activó:
+```
+[*] Enable redundant environment support
+```
+Este mecanismo crea dos copias del environment (primary y redundant).
+Si una se corrompe —por apagado inesperado o error de escritura— U-Boot puede recuperar la otra sin afectar el arranque.
+## Parámetros específicos para el almacenamiento en SD/MMC
+Tal como queda configurado en la captura:
+- Dispositivo (mmc dev): 0 → corresponde normalmente a la tarjeta SD física.
+- Partición: 1 (mmc 0:1) → el environment se guarda en la primera partición con formato FAT.
+- Archivo de entorno principal: uboot.env
+- Archivo redundante: uboot-redund.env
+- Always append environment with new data: habilitado
+Esto fuerza a U-Boot a sobrescribir la información previa con seguridad, evitando mezclar configuraciones antiguas y nuevas.
+El diseño final del environment queda estructurado para integrarse sin problemas con la secuencia de boot definida en pasos anteriores.
 
 <img width="1600" height="861" alt="Paso 4" src="https://github.com/user-attachments/assets/597f2a23-d97b-4610-ae76-6988dc050a17" />
-<img width="1600" height="861" alt="Paso 5" src="https://github.com/user-attachments/assets/9a20d339-3382-4e5a-8b60-1c4486225f34" />
+# **Paso 5: Ejecución de U-Boot y validación del cargador de kernel (FIT image)**
+Al iniciar la placa con la tarjeta SD ya preparada, U-Boot muestra la secuencia inicial de arranque. Los parámetros del dominio, los HARTs, la configuración PMP y demás detalles del entorno RISC-V se despliegan correctamente, confirmando que el bootloader está funcionando y que se ejecuta en modo S con los privilegios esperados.
+
+U-Boot detecta la memoria DRAM, inicializa el controlador MMC y selecciona automáticamente la tarjeta SD como dispositivo raíz. El ambiente de entorno se carga desde la FAT siguiendo exactamente lo configurado en los pasos previos:
+se leen uboot.env y su redundante, lo que confirma que el mecanismo de almacenamiento del environment está operativo.
+
+Cuando el temporizador de autostart llega a cero, U-Boot ejecuta la rutina por defecto de carga del kernel desde la partición 0 del MMC. El FIT image (itb) se localiza correctamente en la dirección configurada, y de hecho llega a cargarse en memoria. La transferencia aparece completa —los 9 MB aproximadamente— lo que indica que ni el lector SD ni el sistema de archivos están fallando.
+
+El problema surge justo después, cuando U-Boot intenta analizar el FIT. 
+Muestra:
+```
+Could not find configuration node
+ERROR: can't get kernel image!
+```
+Este mensaje revela que el FIT image carece de un nodo de configuración válido o que no coincide con el nombre que U-Boot espera. El nodo de configuración es el que le indica qué kernel, qué device-tree (DTB) y qué parámetros se deben activar durante el arranque. Si el FIT no incluye ese nodo o fue generado con un nombre distinto, U-Boot simplemente no puede continuar.
+
+Tras ese error, el bootloader deja al usuario en la línea de comandos interactiva:
+```
+cv181x_c906#
+```
+Esto demuestra que U-Boot está funcional y que la comunicación con los dispositivos de arranque es correcta, pero el FIT actual no tiene la estructura necesaria para arrancar un kernel utilizable.
+
+<img width="800" height="861" alt="Paso 5" src="https://github.com/user-attachments/assets/9a20d339-3382-4e5a-8b60-1c4486225f34" />
+
+
+
 <img width="1452" height="761" alt="Visualización de las variables" src="https://github.com/user-attachments/assets/5626cf96-a31c-4844-a965-a30ffd544824" />
 <img width="1600" height="621" alt="Compiladores" src="https://github.com/user-attachments/assets/459cd410-9d44-48de-8a17-4a7e6b9475b3" />
 <img width="1600" height="79" alt="Funcionamiento del SPI" src="https://github.com/user-attachments/assets/7c99e3d6-beea-45a9-a69f-cb22efe24cc1" />
