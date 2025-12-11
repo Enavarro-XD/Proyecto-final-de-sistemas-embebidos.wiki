@@ -48,14 +48,29 @@ Posteriormente se hace uso del repositorio [milkv-zephyros](https://github.com/m
 
 #### Hardware usado
 * **Procesador:** SG2002
-## Proceso de Clonación
-1. Selección del Directorio de Trabajo
 
-```
-# Crear directorio de trabajo para el proyecto
-mkdir -p ~/embedded-projects/milkv-duo
-cd ~/milkv-duo/duo-buildroot-sdk
-```
+***
+
+### 3. ¿Cómo se inicia la CPU?
+
+Componentes esenciales para utilizar la CPU:
+
+| Componente | Nombre completo |
+| :--- | :--- |
+| **DTS** | Device Tree Source operativo. |
+| **Kernel** | Núcleo del sistema de procesos. |
+| **Bootloader** | Cargador de arranque. |
+| **Rootfs** | Root Filesystem - librerías. |
+| **U-Boot** | Universal Bootloader para sistemas embebidos. |
+
+Los componentes se ingresan a la **microSD**.
+Los archivos que la SD contiene son:
+* `fip.bin`
+* Kernel (Image)
+* Device Tree (DTS)
+* RootFS (EXT4)
+
+El proceso se realizó desde un PC con **Ubuntu 22.04+** siguiendo los pasos especificados en el repositorio.
 2. Clonación del Repositorio Principal
 
 ```
