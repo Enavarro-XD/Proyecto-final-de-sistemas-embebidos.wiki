@@ -32,6 +32,22 @@ sudo apt-get install -y \
     cpio \
     file
 ```
+# Radio Baliza con procesador SG2002
+
+## ¿Como se desarrolló?
+
+Trabajamos con la placa Milk-V Duo 256M, la cual utiliza el procesador SG2002. Usamos el núcleo RISC-V, a través de un SDK del fabricante basado en Buildroot, disponibles en GitHub. Nuestro entorno de compilación es Linux Ubuntu +22.04.
+
+La placa arranca desde una microSD con dos particiones: FAT32 (boot) y EXT4 (rootfs). El firmware, kernel y rootfs se generan usando el SDK y posteriormente el fsbl se empaqueta mediante el fiptool desarrollado por el fabricante, lo que permite cargarlo correctamente en la placa.
+
+Posteriormente se hace uso del repositorio [milkv-zephyros](https://github.com/milkv-zephyros) para instalar Zephyr OS en un núcleo secundario.
+
+***
+
+### 1. Acerca Milk-V Duo 256M
+
+#### Hardware usado
+* **Procesador:** SG2002
 ## Proceso de Clonación
 1. Selección del Directorio de Trabajo
 
