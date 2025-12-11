@@ -257,12 +257,55 @@ Esto demuestra que U-Boot está funcional y que la comunicación con los disposi
 
 <img width="800" height="861" alt="Paso 5" src="https://github.com/user-attachments/assets/9a20d339-3382-4e5a-8b60-1c4486225f34" />
 
+# **Corrección del error de arranque asociado a las variables de entorno en U-Boot**
+
+Durante el proceso de arranque desde la tarjeta SD en la Milk-V Duo se presentó un fallo recurrente en U-Boot, donde el cargador no lograba localizar el nodo de configuración dentro del FIT Image. El mensaje clave era:
+```
+ERROR: can't get kernel image!
+Could not find configuration node
+
+```
+Este síntoma apuntaba inmediatamente a un problema en el pipeline de carga del kernel, más específicamente en la forma en que U-Boot estaba interpretando las variables de entorno vinculadas al arranque. La tarjeta SD contenía los artefactos correctos (Image, boot.sd, rootfs, dtb), pero la secuencia de arranque definida en bootcmd estaba sobrescribiendo parámetros esenciales.
+
+## Diagnóstico del Problema
+Al inspeccionar el entorno con:
 
 
-<img width="1452" height="761" alt="Visualización de las variables" src="https://github.com/user-attachments/assets/5626cf96-a31c-4844-a965-a30ffd544824" />
-<img width="1600" height="621" alt="Compiladores" src="https://github.com/user-attachments/assets/459cd410-9d44-48de-8a17-4a7e6b9475b3" />
-<img width="1600" height="79" alt="Funcionamiento del SPI" src="https://github.com/user-attachments/assets/7c99e3d6-beea-45a9-a69f-cb22efe24cc1" />
-<img width="1600" height="234" alt="INICIALIZAR VARIABLES" src="https://github.com/user-attachments/assets/d6d78f56-af0e-48d5-b3d8-11414e45ee0a" />
-<img width="444" height="95" alt="Solucion al problema de variables de entorno" src="https://github.com/user-attachments/assets/564b0675-b906-47f2-9eb1-05e9f359b25e" />
-<img width="1600" height="700" alt="Verificacion de variables oka" src="https://github.com/user-attachments/assets/4a9c1570-f52c-4486-a913-e03c0052e8fd" />
+```
+printenv
+printenv bootcmd
+
+```
+se encontró que bootcmd estaba configurado para ejecutar sdboot, pero la definición de esta misma variable había sido alterada por una línea residual dentro del entorno:
+```
+cain_boot=setenv bootargs ${reserved_mem} ${root} ${mtdparts} console=$consoledev,$baudrate $othbootargs; mmc dev ${sddev} && fatload mmc ${sddev} ${uImage_addr} Image;
+```
+Este fragmento no solo redefinía bootargs, sino que también ejecutaba una secuencia distinta a la esperada para sdboot. En consecuencia, U-Boot terminaba cargando la imagen en la dirección correcta pero sin un bootargs coherente, lo que impedía al kernel localizar su configuración.
+
+## Acción Correctiva
+Se redefinió explícitamente la variable bootcmd para apuntar al comando deseado (cain_boot), y se persistió esta modificación:
+```
+setenv bootcmd 'run cain_boot'
+saveenv
+printenv bootcmd
+```
+La ejecución de saveenv confirmó que el entorno se almacenó correctamente en la partición FAT, evitando que el cambio se perdiera al reiniciar.
+Posteriormente se verificó la integridad del entorno completo ejecutando nuevamente:
+```
+printenv
+```
+## Inicialización de variables
+
+<img width="1000" height="234" alt="INICIALIZAR VARIABLES" src="https://github.com/user-attachments/assets/d6d78f56-af0e-48d5-b3d8-11414e45ee0a" />
+
+## Visualización de variables
+
+<img width="816" height="765" alt="Visualización de las variables" src="https://github.com/user-attachments/assets/5626cf96-a31c-4844-a965-a30ffd544824" />
 <img width="816" height="765" alt="Visualización de las variables 2" src="https://github.com/user-attachments/assets/3960fe21-76f1-40df-8133-fb24ab2aa4d1" />
+
+## Solución al problema de variables de entorno
+
+<img width="444" height="95" alt="Solucion al problema de variables de entorno" src="https://github.com/user-attachments/assets/564b0675-b906-47f2-9eb1-05e9f359b25e" />
+
+<img width="816" height="765" alt="Verificacion de variables oka" src="https://github.com/user-attachments/assets/4a9c1570-f52c-4486-a913-e03c0052e8fd" />
+
