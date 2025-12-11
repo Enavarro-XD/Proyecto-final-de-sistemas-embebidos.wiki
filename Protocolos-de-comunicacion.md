@@ -22,13 +22,21 @@ Se implementó un sistema de comunicación punto a punto inalámbrica utilizando
 - **Función:** Adquisición de coordenadas GPS y transmisión al nodo base
 
 # Configuración del Subsistema SPI en SG2002
-Acceso al sistema SG2002 (LicheeRV Nano) vía terminal serial.
+En esta etapa inicial, se estableció comunicación serial con la placa SG2002 (LicheeRV Nano) mediante terminal. Se utilizó un adaptador USB-serial configurado a 115200 baudios. El sistema operativo embebido Linux solicitó credenciales, ingresando como usuario root para obtener privilegios administrativos necesarios para la configuración del hardware.
+
+### Acceso al sistema SG2002 (LicheeRV Nano) vía terminal serial.
 
 ![SPI-2](https://github.com/user-attachments/assets/ab51be0b-d45a-4850-979e-756c7b5c1356)
 
 ##  Habilitación del Bus SPI
+Se realizó un inventario de dispositivos disponibles en /dev para verificar el estado del driver SPI. La ausencia de archivos spidev* confirmó que el subsistema SPI no estaba habilitado en el kernel. Se observaron múltiples dispositivos cvl_vc_dec* (relacionados con procesamiento de video), pero ningún dispositivo de comunicación SPI.
+
+
 El procesador SG2002 requiere la configuración manual del multiplexor de pines (pinmux) para habilitar la comunicación SPI:
 ![SPIDEV HABILITADO](https://github.com/user-attachments/assets/fda51f30-0a07-4a75-b9af-a2e611dd41bb)
+
+Utilizando el comando devmem, se escribieron valores directamente en los registros de control del SoC. Se configuraron cuatro registros consecutivos (0x030010D0, 0x030010DC, 0x030010E0, 0x030010E4) con el valor 0x01, asignando la función SPI a los pines correspondientes: CLK, MOSI, MISO y CS respectivamente.
+
 ```
 # Configuración de registros de control de pines
 devmem 0x030010D0 b 0x01  # Pin CLK - SPI Clock
@@ -38,6 +46,8 @@ devmem 0x030010E4 b 0x01  # Pin CS - Chip Select
 ```
 
 ## Selección de Función de Pines
+Se consultó la documentación específica del SG2002 para identificar los registros de control de multiplexación de pines (pinmux). El documento muestra que el pin 501_DB puede configurarse para 8 funciones diferentes, incluyendo SPI (opción 1). El registro de control 0x8f827064 determina la función asignada a este pin.
+
 Según la documentación del SG2002, cada pin GPIO puede multiplexarse para diferentes funciones. Para el pin 501_DB:
 <html>
 <body>
@@ -89,15 +99,37 @@ Comandos ejecutados para configurar los pines SPI.
 
 # Desarrollo del Software SPI
 ## Compilación
-Proceso de compilación para arquitectura
+### Proceso de compilación para arquitectura
+En el sistema de desarrollo (host x86_64), se compiló el código C para SPI utilizando el toolchain RISC-V. El compilador riscv64-unknown-linux-musl-gcc generó código binario compatible con la arquitectura del SG2002. Se aplicaron flags de optimización (-O2) y se deshabilitó información de debug (-g0) para reducir el tamaño del ejecutable.
 
 <img width="1600" height="79" alt="Funcionamiento del SPI" src="https://github.com/user-attachments/assets/5303fd07-a8a7-48c7-b70f-3e6d12544b2d" />
 
 ## Transferencia al Sistema Embebido
-Transferencia del programa vía protocolo Zmodem.
+### Transferencia del programa vía protocolo Zmodem.
+
+El ejecutable compilado (spi o spt) se transfirió desde el sistema de desarrollo al SG2002 utilizando el protocolo Zmodem a través de la conexión serial. El comando rz (receive Zmodem) en el embebido recibió el archivo de 10,256 bytes a una velocidad de 11,050 BPS. La transferencia se completó exitosamente.
+
 <img width="900" height="842" alt="SPI 4" src="https://github.com/user-attachments/assets/04c30a00-ebce-411a-8f78-4b213e1d9331" />
 
 # Pruebas y Validación
 ##  Ejecución del Programa de Prueba
+
+Una vez transferido el ejecutable, se ejecutó con ./spt. El programa realizó una prueba básica de comunicación SPI enviando la secuencia {1, 2, 3, 4, 5}. La salida "12345" confirmó que: (1) el programa se ejecutó correctamente, (2) el bus SPI está funcional, y (3) se puede enviar datos a través de la interfaz.
+El programa envía la secuencia {1, 2, 3, 4, 5} a través del bus SPI, confirmando comunicación básica.
+```
+# Comando ejecutado:
+./spt
+
+# Salida:
+12345
+```
+
 <img width="1600" height="185" alt="SPI 3" src="https://github.com/user-attachments/assets/fe4a5a0b-bc48-4117-98a1-88aeefde99a0" />
 
+## Verificación del sistema en funcuinamiento
+
+Se verificó que el sistema operativo continuó funcionando correctamente después de la configuración SPI. Se observaron servicios en ejecución como input-event-daemon, nettest, temptest y udhcpc. El mensaje "HELLO WORLD" indica scripts de inicio personalizados, y la ausencia de errores críticos confirma la estabilidad del sistema.
+
+<img width="900" height="733" alt="Transferencia de Archivos spi" src="https://github.com/user-attachments/assets/def47e87-f8a0-46fb-b4ab-af76b82e45b2" />
+<img width="900" height="733" alt="Transferencia de Archivos spi 2" src="https://github.com/user-attachments/assets/e6b5fe7b-10ae-4b0d-86d1-119141fa7a2a" />
+<img width="900" height="733" alt="Transferencia de Archivos spi 3" src="https://github.com/user-attachments/assets/04b996d3-9029-4102-993d-8dd8a097c797" />
