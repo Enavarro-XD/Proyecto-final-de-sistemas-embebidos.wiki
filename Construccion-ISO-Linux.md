@@ -73,7 +73,7 @@ duo-buildroot-sdk/
 
 <img width="600" height="600" alt="Paso 1" src="https://github.com/user-attachments/assets/cd96eb28-573c-4839-b309-9e6b8046d358" />
 
-## Paso 2: Modificación de la imagen Linux
+## **Paso 2: Modificación de la imagen Linux**
 
 En esta etapa se llevó a cabo la personalización de la imagen Linux generada por el SDK duo-buildroot, adaptando el sistema operativo embebido a los requerimientos específicos del proyecto. Este proceso es fundamental porque determina las capacidades finales de la Milk-V Duo en ejecución y define qué componentes se integran en el sistema base.
 ### Componentes técnicos modificados
@@ -123,11 +123,68 @@ El proceso concluye con la generación de una imagen Linux personalizada compues
 - Root filesystem (rootfs)
 
 Estos componentes quedan listos para integrarse con U-Boot en el siguiente paso del pipeline de construcción del sistema.
+
 <img width="600" height="543" alt="Paso 2" src="https://github.com/user-attachments/assets/2f8adbc8-10b3-4954-835d-3722fc182e31" />
 
+# **Paso 3: Configuración y compilación del bootloader U-Boot**
+
+En este paso se realizó la configuración del bootloader U-Boot 2021.10, encargado de inicializar el sistema y cargar el kernel Linux en la Milk-V Duo. La personalización del arranque es crucial porque define desde qué medio de almacenamiento se cargará el sistema, qué periféricos estarán disponibles durante el boot y qué características internas del SoC quedarán habilitadas.
+
+## Modificaciones técnicas realizadas en U-Boot
+
+A partir de la configuración abierta con:
+```
+make uboot-menuconfig
+
+```
+
+se accedió al menú Boot options → Boot media, visible en la imagen de referencia. En este menú se habilitaron las fuentes de arranque requeridas por el proyecto.
+
+La configuración final quedó así:
+
+- NAND Flash: deshabilitado
+- OneNAND: deshabilitado
+- QSPI Flash: deshabilitado
+- SATA: deshabilitado
+- SD/EMMC: habilitado (selección marcada con [*])
+- SPI Flash: deshabilitado
+
+Esto establece que U-Boot prioriza el arranque desde SD/EMMC, lo cual es coherente con el uso de una tarjeta SD como medio primario para cargar el kernel y el root filesystem durante el desarrollo.
+
+## Efecto de la configuración aplicada
+
+Al habilitar únicamente el soporte para SD/EMMC:
+
+- Se reduce el tamaño del binario de U-Boot al eliminar soportes innecesarios.
+- Se acelera el proceso de detección de medio de arranque durante boot.
+- Se evita potenciales conflictos de drivers y tiempo de inicialización.
+- Se optimiza la carga del kernel para entornos de desarrollo que operan exclusivamente desde SD.
+
+Una vez guardada la configuración, se procede a la compilación completa de U-Boot dentro del pipeline de Buildroot con:
+```
+make -j$(nproc)
+
+```
+
+Este comando integra automáticamente:
+
+- El bootloader U-Boot modificado
+- El kernel Linux
+- El device tree
+- El root filesystem
+- Las herramientas del SDK para la arquitectura RISC-V
+
+Al finalizar, Buildroot genera las imágenes finales en:
+```
+output/images/
+
+```
+
+y quedan listas para el siguiente paso: empaquetado y flasheo de la tarjeta SD.
+
+<img width="600" height="861" alt="Paso 3" src="https://github.com/user-attachments/assets/a4d76365-7ff5-4d75-938b-99f21568d02d" />
 
 
-<img width="1600" height="861" alt="Paso 3" src="https://github.com/user-attachments/assets/a4d76365-7ff5-4d75-938b-99f21568d02d" />
 <img width="1600" height="861" alt="Paso 4" src="https://github.com/user-attachments/assets/597f2a23-d97b-4610-ae76-6988dc050a17" />
 <img width="1600" height="861" alt="Paso 5" src="https://github.com/user-attachments/assets/9a20d339-3382-4e5a-8b60-1c4486225f34" />
 <img width="1452" height="761" alt="Visualización de las variables" src="https://github.com/user-attachments/assets/5626cf96-a31c-4844-a965-a30ffd544824" />
