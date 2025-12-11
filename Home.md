@@ -24,7 +24,6 @@ Este trabajo documenta el proceso de diseño, interconexión, comunicación y pr
 - [Hardware utilizado](./Hardware-utilizado)
 - [Construcción de la imagen Linux para SG2002](./Construccion-ISO-Linux)
 - [Protocolos de comunicación](./Protocolos-de-comunicacion)
-- [Interconexión y pruebas](./Interconexion-y-pruebas)
 - [Resultados y análisis](./Resultados-y-análisis)
 - [Conclusiones](./Conclusiones)
 
