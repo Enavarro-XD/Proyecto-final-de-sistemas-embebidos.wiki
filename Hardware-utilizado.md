@@ -60,3 +60,25 @@ Soporte de protocolos | TCP/UDP, paquetes LoRa procesados
 </body>
 </html>
 
+
+<html>
+<body>
+<!--StartFragment--><h2 data-pm-slice="1 3 []"><span>ESP32 — Microcontrolador</span></h2>
+
+Parámetro | Características
+-- | --
+Arquitectura | Tensilica Xtensa LX6 (dual-core)
+Frecuencia del CPU | Hasta 240 MHz
+Memoria RAM | ~520 KB SRAM interna
+Flash | 4 MB (según módulo)
+Conectividad | WiFi 802.11 b/g/n, Bluetooth 4.2 BLE
+ADC | 12 bits, hasta 18 canales
+DAC | 8 bits, 2 canales
+UART/SPI/I2C | Múltiples buses disponibles
+Voltaje de operación | 3.0–3.6 V
+GPIOs | ~34 pines (según board)
+Consumo | Bajo consumo, modos deep-sleep
+
+<!--EndFragment-->
+</body>
+</html>
