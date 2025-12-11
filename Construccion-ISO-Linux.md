@@ -1,6 +1,3 @@
-[data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}
-[data-radix-scroll-area-viewport]::-webkit-scrollbar{display:none}
-
 # **Paso 1: Clonación del Repositorio licheeervnano**
 
 ## **Descripción General**
