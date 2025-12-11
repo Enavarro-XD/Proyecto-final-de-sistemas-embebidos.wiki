@@ -2,6 +2,7 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>Especificaciones técnicas del hardware utilizado</h1>
 <h2>GPS — u‑blox NEO‑6M 0‑001</h2>
+
 Parámetro | Características
 -- | --
 Tipo de módulo | u‑blox NEO‑6M (versión 0‑001)
