@@ -15,6 +15,9 @@ Esta arquitectura permite capturar la posición del animal, transmitirla de form
 
 El collar funciona como **nodo emisor**. Está conformado por:
 
+**Microcontrolador ESP32**  
+Es la unidad principal de procesamiento del collar. Lee los datos provenientes del módulo GPS, gestiona el empaquetamiento de la información y controla la transmisión LoRa. Su bajo consumo, conectividad integrada y capacidad de cómputo lo hacen adecuado para prototipos de telemetría rural.
+
 **Sensor GPS NEO-6M**  
 Obtiene coordenadas geográficas (latitud/longitud) con la precisión suficiente para zonas rurales. Tiene bajo consumo y tiempos de adquisición adecuados para un prototipo alimentado con batería.
 
@@ -34,7 +37,7 @@ El gateway opera como **unidad receptora y de procesamiento local**. Sus funcion
 
 El SG2002 sirve como puente entre la red LoRa y el sistema IP del servidor, permitiendo ejecutar lógica de control en Linux.
 
-## 3. Servidor de Monitoreo
+## 3. Servidor de Monitoreo (Versiones futuras)
 
 El servidor centraliza la información proveniente del gateway y ofrece:
 
