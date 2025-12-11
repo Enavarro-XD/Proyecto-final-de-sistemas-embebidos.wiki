@@ -131,5 +131,6 @@ El programa envía la secuencia {1, 2, 3, 4, 5} a través del bus SPI, confirman
 Se verificó que el sistema operativo continuó funcionando correctamente después de la configuración SPI. Se observaron servicios en ejecución como input-event-daemon, nettest, temptest y udhcpc. El mensaje "HELLO WORLD" indica scripts de inicio personalizados, y la ausencia de errores críticos confirma la estabilidad del sistema.
 
 <img width="900" height="733" alt="Transferencia de Archivos spi" src="https://github.com/user-attachments/assets/def47e87-f8a0-46fb-b4ab-af76b82e45b2" />
-<img width="900" height="733" alt="Transferencia de Archivos spi 2" src="https://github.com/user-attachments/assets/e6b5fe7b-10ae-4b0d-86d1-119141fa7a2a" />
+<img width="1600" height="185" alt="Transferencia de Archivos spi 2" src="https://github.com/user-attachments/assets/31e9f4ca-3857-4272-9cd6-8a03cacc7060" />
+
 <img width="900" height="733" alt="Transferencia de Archivos spi 3" src="https://github.com/user-attachments/assets/04b996d3-9029-4102-993d-8dd8a097c797" />
