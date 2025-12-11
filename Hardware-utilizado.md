@@ -28,7 +28,7 @@ Temperatura de operación | −40 °C a +85 °C
 
 Parámetro | Características
 -- | --
-Frecuencia operativa | 863–870 MHz o 902–928 MHz (según región)
+Frecuencia operativa | 	410–525 MHz (banda ISM 433 MHz)
 Potencia de transmisión | +20 a +26 dBm
 Sensibilidad de recepción | Hasta −139 dBm (SF12, BW 125 kHz)
 Modulación | LoRa, FSK/GFSK
@@ -82,3 +82,21 @@ Consumo | Bajo consumo, modos deep-sleep
 <!--EndFragment-->
 </body>
 </html>
+
+### Módulo LoRa RA-01 (433 MHz)
+
+> Nota: Las especificaciones corresponden al módulo RA-01 basado en el chip SX1278 para la banda ISM de 433 MHz. Se listan valores típicos de hoja de datos, que pueden variar ligeramente según el fabricante.
+
+#### Características generales
+
+| Parámetro                   | Características                                                   |
+|----------------------------|-------------------------------------------------------------------|
+| Frecuencia operativa       | 410–525 MHz (banda ISM 433 MHz)                                   |
+| Potencia de transmisión    | Hasta +20 dBm                                                     |
+| Sensibilidad de recepción  | Hasta −136 dBm (SF12, BW 125 kHz)                                |
+| Modulación                 | LoRa, FSK/GFSK/MSK                                                |
+| Interfaz                   | SPI (líneas DIO0–DIO5 como GPIO configurables por software)       |
+| Consumo en TX              | ≈120 mA @ +20 dBm                                                 |
+| Consumo en RX              | ≈10–12 mA (modo recepción)                                        |
+| Conector de antena         | Pad RF para antena externa (típicamente antena helicoidal soldada)|
+| Temperatura de operación   | −40 °C a +85 °C     
